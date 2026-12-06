@@ -1,0 +1,1 @@
+{"run":"QA-01","schema_valid":true,"required_fields_present":true,"source_reference_exists":true,"semantic_checks":"not-run","independent_review":"not-run","candidate":"outputs/queue.json","source":"evidence/source-counts.json"}

@@ -1,0 +1,1 @@
+{"execution":"EX-07","status":"interrupted","verified_units":{"A":12,"B":8},"pending_units":["C"],"artifact":"outputs/partial.txt","sha256":"86e1d0a849945ddff2f8181f96ab13e49dd8adaa668a74151cb5298196be1d62","acceptance":"three batches totaling 25; independent user acceptance not run"}

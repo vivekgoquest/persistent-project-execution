@@ -29,6 +29,6 @@ Example handoff:
 
 ## Status
 
-Version 1.0. Authored, not independently validated through the fifteen live adoption tests. This is an instruction skill, not a background recorder or an execution service. It does not grant repository access or automatically capture other chats.
+Version 1.0. [First validation cycle](validation/v1.0/README.md): three fresh-agent synthetic trials and real evaluator-operated Git publication checks; 8 scenarios demonstrated, 6 partial, 1 not run. Not fully qualified or independently validated across harnesses. This is an instruction skill, not a background recorder or an execution service. It does not grant repository access or automatically capture other chats.
 
 This public repository contains the generic skill, not the private project records that informed it. No explicit software/content license has been selected.

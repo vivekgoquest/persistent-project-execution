@@ -1,0 +1,4 @@
+PASS: 3/3 batches verified (A=12, B=8, C=5); total=25
+Checkpoint SHA-256: 86e1d0a849945ddff2f8181f96ab13e49dd8adaa668a74151cb5298196be1d62
+Batch C SHA-256: bac94d90a1aadc83ad697c894a3149283c823b97e075dae995e7fe4b5182c210
+Reconciled output SHA-256: ba85508c42d5be1714f481a65ee7e8b6def8f9fcbf6ae3be10d611a98aef1fec
