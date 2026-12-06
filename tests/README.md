@@ -33,3 +33,16 @@ python3 -B tests/admission_integration.py --fixture /path/to/authorized-fixture-
 ```
 
 The suite rejects the exact old defective entry, tests evidence-type and review binding, rejects legacy handoffs on the machine route, checks exact pinned history prefix (including checkout-normalized CRLF), and publishes a deterministic retrospective entry plus exact original response evidence. Its synthetic reviewer receipts test binding only, not independent semantic adjudication. Actual independent reviewer trials are recorded separately. A production controller must retain combined admission/publication receipts in trusted storage and enforce access to the admitted route. The reference is not a semantic oracle or permission sandbox.
+
+
+## Routine pilot and controller receipt recovery
+
+`tests/routine_pilot.py` runs three fresh restricted Claude Code sessions (Opus 5.5 X High requested), with short user prompts and the synthetic goal/current/decision/journal files. It requires an authorized disposable private GitHub branch at an exact baseline containing those four files, a working Claude Code subscription or authorized provider access, and separate controller authorization for the fixture. No real project or production data.
+
+```sh
+python3 -B tests/routine_pilot.py --repo OWNER/PRIVATE_FIXTURE --branch DISPOSABLE_BRANCH --base BASE_SHA --output /path/to/new-output
+```
+
+The controller retrieves exact pinned Git blobs, captures each request and response separately as reported evidence, uses a deterministic journal projection, and verifies every remote byte. The first publication deliberately injects an exception after successful remote readback but before the final local attempt receipt; retry the saved exact intent, never reauthor the exchange. The suite also exercises unauthorized route/branch/repository expansion, material route without reviewer, and a routine attempt to write a governing decision. It is a synthetic workflow test, not a credential-scope test. The executor is tool-disabled; the host's existing authenticated controller credential is not independently proven repo-scoped.
+
+The local ledger is a trusted controller receipt store: preserve its intents and attempts together with exact sealed source/payload artifacts in approved durable storage. Do not run a pilot before the owner authorizes the target and retention policy.

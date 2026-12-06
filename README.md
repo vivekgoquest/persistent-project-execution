@@ -44,3 +44,8 @@ This public repository contains the generic skill, not the private project recor
 ### Iteration 7 qualification
 
 [Semantic integrity and admission](validation/v1.1/iteration-7/README.md): 28/28 final admission checks and 23/23 publisher regression checks; deterministic retrospective replay and repaired independent-reviewed publication verified. Unattended production qualification remains open.
+
+
+### Iteration 8 readiness
+
+[Minimal operating policy and bounded synthetic pilot](validation/v1.1/iteration-8/README.md): 13/13 routine pilot checks, 28/28 admission regression checks and verified prior material replay. Real-project scope and controller credential isolation remain open.

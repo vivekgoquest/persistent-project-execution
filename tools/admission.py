@@ -65,6 +65,38 @@ def render_retrospective(event,sources,turn):
     start,end=p.markers(turn)
     return start+body.encode()+end,response_bytes
 
+def routine_paths(journal,turn):
+    p.safe_path(journal);p.require(isinstance(turn,str) and p.ID.fullmatch(turn),"invalid routine turn")
+    parent=journal.rsplit("/",1)[0]+"/" if "/" in journal else ""
+    return parent+"exchanges/"+turn+"/request.txt",parent+"exchanges/"+turn+"/response.txt"
+
+def render_routine(event,sources,turn,journal):
+    p.keys(event,["version","turn_id","kind","started_at","completed_at","base","before_head","after_head","request_id","response_id","snapshot_id","observation_id"])
+    p.require(type(event["version"]) is int and event["version"]==1 and event["turn_id"]==turn,"event identity mismatch")
+    p.require(event["kind"] in ("status","discussion","proposal"),"routine kind not permitted")
+    p.require(strict_time(event["started_at"])<=strict_time(event["completed_at"]),"event chronology invalid")
+    base=event["base"];p.require(isinstance(base,str) and p.SHA.fullmatch(base),"invalid event base")
+    p.require(event["before_head"]==event["after_head"]==base,"routine unchanged-head observation missing")
+    request,request_bytes=require_source(sources,event["request_id"],"user_instruction")
+    response,response_bytes=require_source(sources,event["response_id"],"agent_response")
+    snapshot,_=require_source(sources,event["snapshot_id"],"repository_snapshot")
+    obs,raw=require_source(sources,event["observation_id"],"controller_observation")
+    observed=json.loads(raw,object_pairs_hook=p.unique_pairs)
+    expected={k:event[k] for k in ("turn_id","kind","started_at","completed_at","before_head","after_head")}
+    expected.update(request_sha256=request["sha256"],response_sha256=response["sha256"],scope="routine_capture_only")
+    p.require(observed==expected,"routine controller observation mismatch")
+    p.require(snapshot["locator"].startswith(base+":"),"snapshot does not identify event base")
+    req,res=routine_paths(journal,turn)
+    body=f"""## {turn} — {event['kind']} (routine capture)
+- Observed exchange: {event['started_at']} to {event['completed_at']}; pinned base `{base}`; head matched before and after the exchange. No live runtime or intervening-mutation claim.
+- Snapshot SHA-256: `{snapshot['sha256']}`; controller observation SHA-256: `{obs['sha256']}`.
+- Exact user message: `{req}` (SHA-256 `{request['sha256']}`).
+- Exact agent response: `{res}` (SHA-256 `{response['sha256']}`), reported and unadjudicated.
+- No governing change, acceptance, implementation or new execution authority is conferred. Publication pending verified broker receipt.
+"""
+    start,end=p.markers(turn)
+    return {journal:("append_entry",start+body.encode()+end),req:("replace",request_bytes),res:("replace",response_bytes)}
+
 def admit(envelope,grant,root,policy,catalog,source_root,review=None,event=None):
     # policy, catalogue, reviewer receipt/event and grant must be supplied by the trusted controller.
     # Direct access to low-level publisher is not an admitted publication path.
@@ -73,7 +105,7 @@ def admit(envelope,grant,root,policy,catalog,source_root,review=None,event=None)
     p.keys(policy,fields)
     p.require(type(policy["version"]) is int and policy["version"]==1,"invalid policy")
     p.require(policy["route"]=="machine","manual handoff cannot enter machine broker")
-    p.require(policy["profile"] in ("reviewed","retrospective"),"unknown admission profile")
+    p.require(policy["profile"] in ("reviewed","retrospective","routine"),"unknown admission profile")
     p.require(isinstance(policy["executor_id"],str) and bool(policy["executor_id"].strip()),"missing executor identity")
     journal=p.safe_path(policy["journal_path"])
     # Enforce machine contract before any remote operation.
@@ -90,7 +122,16 @@ def admit(envelope,grant,root,policy,catalog,source_root,review=None,event=None)
         p.require(source["locator"]==envelope["base_commit"]+":"+path,"prefix evidence is not exact pinned target")
         p.require(entries[path][1].startswith(prior),"pinned history prefix not preserved")
     eh=p.digest(p.canonical(envelope));ch=p.digest(p.canonical(catalog))
-    if policy["profile"]=="retrospective":
+    if policy["profile"]=="routine":
+        p.require(review is None and event is not None and policy["reviewer_id"] is None,"routine requires trusted observation only")
+        expected=render_routine(event,sources,envelope["turn_id"],journal)
+        p.require(event["base"]==envelope["base_commit"],"routine base mismatch")
+        p.require(set(entries)==set(expected),"routine payload scope mismatch")
+        for path,(mode,data) in expected.items():
+            p.require(entries[path][0]["mode"]==mode and entries[path][1]==data,"routine payload differs from deterministic capture")
+        standing="routine_capture; request/response evidence, no governing change"
+        review_hash=None
+    elif policy["profile"]=="retrospective":
         p.require(review is None and event is not None,"retrospective requires trusted event only")
         expected,response=render_retrospective(event,sources,envelope["turn_id"])
         p.require(event["base"]==envelope["base_commit"],"retrospective base mismatch")
