@@ -188,7 +188,7 @@ def check_tree_path(d,head,p):
 def publish(e,g,root,*,push_fn=None):
     entries=validate(e,g,root);eh=digest(canonical(e));rpath=f"{RESERVED}/{e['turn_id']}.json"
     # Trusted grant is supplied by the caller from a separate control plane, not accepted from the executor.
-    try:vis=subprocess.check_output([GH,"api","repos/"+g["repository"],"--jq",".visibility"],text=True,timeout=30,stderr=subprocess.DEVNULL).strip()
+    try:vis=subprocess.check_output([GH,"api","--hostname","github.com","repos/"+g["repository"],"--jq",".visibility"],text=True,timeout=30,stderr=subprocess.DEVNULL).strip()
     except (subprocess.SubprocessError,OSError) as ex:raise Pending("repository visibility could not be verified") from ex
     require(vis==g["visibility"],"repository visibility changed")
     remote="https://github.com/"+g["repository"]+".git"

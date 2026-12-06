@@ -22,3 +22,14 @@ python3 -B tests/publisher_hardening.py --repo OWNER/PRIVATE_FIXTURE --branch HA
 ```
 
 The suite injects malformed payloads, a directory substitution and concurrent mutation, hostile Git environment settings, an actual failed Git connection using a loopback non-listening proxy, an injected post-push readback interruption, and deliberately tampered receipts and symlink objects. The latter intentionally corrupt the disposable test branch; do not use this branch as a governing record or reuse it for normal publication. The suite records each completed check in a structured receipt. No real network outage, host-wide proxy changes or production mutations are required.
+
+
+## Evidence admission regression (iteration 7)
+
+`tests/admission_integration.py` replays the exact prior synthetic semantic failure from the private iteration 6 validation archive. It requires an authorized local clone containing `iteration-6-evidence/claude/` (original response, exact faulty entry and original controller receipt), the pinned fixture commit referenced by the script, and a new disposable private branch at that commit. Do not run on an active project branch. This is a targeted regression specimen, not a generic test of every project's semantics. The private fixture locator is deliberately not embedded in the public instructions.
+
+```sh
+python3 -B tests/admission_integration.py --fixture /path/to/authorized-fixture-clone --repo OWNER/PRIVATE_FIXTURE --branch DISPOSABLE_BRANCH --output /path/to/new-output
+```
+
+The suite rejects the exact old defective entry, tests evidence-type and review binding, rejects legacy handoffs on the machine route, checks exact pinned history prefix (including checkout-normalized CRLF), and publishes a deterministic retrospective entry plus exact original response evidence. Its synthetic reviewer receipts test binding only, not independent semantic adjudication. Actual independent reviewer trials are recorded separately. A production controller must retain combined admission/publication receipts in trusted storage and enforce access to the admitted route. The reference is not a semantic oracle or permission sandbox.

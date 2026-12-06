@@ -39,3 +39,8 @@ This public repository contains the generic skill, not the private project recor
 ### Iteration 6 qualification
 
 [Hardening and bounded qualification](validation/v1.1/iteration-6/README.md): 23/23 integration and 25/25 additional hardening checks passed. Cross-harness mechanical publication succeeded, but semantic source attribution failed; unattended production qualification remains open.
+
+
+### Iteration 7 qualification
+
+[Semantic integrity and admission](validation/v1.1/iteration-7/README.md): 28/28 final admission checks and 23/23 publisher regression checks; deterministic retrospective replay and repaired independent-reviewed publication verified. Unattended production qualification remains open.
