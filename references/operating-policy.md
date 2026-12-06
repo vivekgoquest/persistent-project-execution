@@ -1,4 +1,4 @@
-# Minimal operating policy and pilot boundary (iteration 8 candidate)
+# Minimal operating policy and pilot boundary
 
 Purpose: replaceable sessions, reliable project continuity, minimal human intervention. Reuse the existing project journal and governing records. Do not introduce a project-management database, task boards or another state system solely for this skill.
 
@@ -29,4 +29,4 @@ Use tools/controller.py for the machine route. It binds the exact envelope, gran
 - Explicit start revision, stop/rollback: suspend controller writes on mismatch, semantic contamination, access expansion, unexpected path change, unknown publication or loss of receipts. Do not rewind shared history; make a later authorized correction that preserves provenance.
 - Acceptance: at least three natural distinct exchanges with independent fresh-session recovery; every authorized exchange exact and unique; no unauthorized changes; a material/exception negative control is blocked; pending recovery tested; no manual reconstruction of ordinary exchange text. Operator can verify receipts from the approved durable store. Pilot is not an unattended rollout or a release decision.
 
-Existing scoped synthetic trials do not prove repository-scoped credential enforcement or a real-project pilot. No credentials are provisioned by this skill. Do not install/release until the bounded operating envelope is separately approved.
+The skill is released for authorized, bounded use; release is not project adoption or qualification for unattended production. Synthetic trials do not establish the complete deployed credential and executor boundary or a real-project pilot. No credentials are provisioned by this skill. Activate it in a project only within its authorized scope and retention policy. Do not enable unattended machine publication until its actual controller, credential isolation and durable operating envelope are separately approved and verified.

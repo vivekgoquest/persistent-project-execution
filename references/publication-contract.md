@@ -1,4 +1,4 @@
-# Publication contract v1 (reference implementation; candidate)
+# Publication contract v1 (reference implementation)
 The executor produces an envelope and payload files. An independently authorized caller supplies the trusted grant (never a self-asserted grant in the executor envelope). The publisher must have only the necessary repository authority; this program limits operations but does not restrict credentials held by its caller. Do not expose an unrestricted shell or publisher credentials to an untrusted executor. The caller must review authority, rights, content classification, and exclusions; hashes do not certify content safety.
 
 See envelope.schema.json and grant.schema.json. The Python reference publisher validates the contract using the standard library, checks private visibility through authenticated gh, and performs ordinary non-force Git pushes. It is deliberately limited to private GitHub repositories, regular files no larger than 1 MiB per file, up to 32 files and 8 MiB total payload per grant, and explicit path/mode grants. Merged or fetched target blobs are limited to 8 MiB; route larger artifacts to approved storage or a separate authorized publication method. No claims of production security, large-artifact support or arbitrary merge capability. Store larger/restricted artifacts through authorized separate storage. Use existing project records; the reserved .ppe-publications/ directory contains only immutable publication markers. For unsupported layouts, use an authorized manual publisher and report the limitation.
@@ -11,7 +11,7 @@ See envelope.schema.json and grant.schema.json. The Python reference publisher v
 
 Usage: `python3 tools/publisher.py --envelope envelope.json --grant trusted-grant.json --payload-root payload/`. Grant must come from authorized control plane. For a real project, validate repository-specific permissions, branch protection, confidential material and publication policy before use. Do not run this reference against production without separate authorization and qualification.
 
-## Hardened candidate operating boundary
+## Hardened reference operating boundary
 
 The reference implementation now reads regular single-link payload files using anchored directory file descriptors, disallows symlink roots/ancestors and non-regular files, bounds reads before allocating bytes, and checks metadata before and after each read. The verified byte buffer is used for the commit; a subsequent executor-side path change cannot alter that buffer. Trusted callers must supply a sealed, dedicated payload directory and protect the root's parent directories; these checks do not make the broker a general hostile-filesystem sandbox.
 

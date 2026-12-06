@@ -1,4 +1,4 @@
-# Evidence admission (iteration 7 candidate)
+# Evidence admission
 
 Use admission profiles selected by the trusted controller, not the executor. Iteration 8 adds routine capture; see [minimal operating policy](operating-policy.md).
 
@@ -7,7 +7,7 @@ Use admission profiles selected by the trusted controller, not the executor. Ite
 
 Source catalogue distinguishes repository_snapshot, user_instruction, agent_response, controller_observation, and runtime_receipt. Every descriptor has a unique ID, origin locator, path, SHA-256 and byte count; exact bytes are read from sealed controller storage. A transcript is evidence that an agent said something, not evidence that its statements are true. Source freshness must remain explicit. The broker does not infer authority from a source ID.
 
-The machine route requires the exact existing version-1 envelope and separate grant. Legacy descriptive handoffs are valid only for an explicitly chosen manual publication route; they must not be sent to the machine broker. `tools/admission.py` is the candidate machine admission entry point. `tools/publisher.py` remains the low-level mechanical reference, callable for isolated tests or separately authorized manual operations. In production the controller must exclusively expose the admitted route, prevent executor access to grants, reviews, credentials and publisher shell, and durably record the admission and publication receipts. No software wrapper can establish reviewer independence or prevent bypass by someone who already holds equivalent permissions.
+The machine route requires the exact existing version-1 envelope and separate grant. Legacy descriptive handoffs are valid only for an explicitly chosen manual publication route; they must not be sent to the machine broker. `tools/admission.py` is the machine admission entry point. `tools/publisher.py` remains the low-level mechanical reference, callable for isolated tests or separately authorized manual operations. In production the controller must exclusively expose the admitted route, prevent executor access to grants, reviews, credentials and publisher shell, and durably record the admission and publication receipts. No software wrapper can establish reviewer independence or prevent bypass by someone who already holds equivalent permissions.
 
 Trusted input objects:
 - policy: version, route (machine), profile (reviewed, retrospective or routine), executor_id, reviewer_id (null for retrospective), journal_path; optional prefix_constraints mapping replacement target paths to exact pinned repository_snapshot source IDs. Use it when a replacement must preserve existing append-only history (for example a decision register). The broker compares the exact pinned blob bytes, not checkout-filtered representations, and rejects a changed prefix.

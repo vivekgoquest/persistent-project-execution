@@ -3,7 +3,7 @@ name: persistent-project-execution
 description: Maintain a recoverable GitHub-backed project record across agent sessions. Use for multi-turn research, product design, engineering, business architecture, creative work, and infrastructure when the user wants to continue an existing project, record each turn, resume from GitHub, verify execution, or proceed to the recommended next step. Preserve governing intent, decisions, evidence, checkpoints, failures, artifacts, and handoff; publish and verify each authorized project exchange.
 ---
 
-# Persistent Project Execution (PPE) v1.1 candidate
+# Persistent Project Execution (PPE) v1.1.0
 
 ## Purpose
 

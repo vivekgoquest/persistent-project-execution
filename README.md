@@ -27,30 +27,25 @@ Example handoff:
 - [Acceptance tests](references/acceptance-tests.md) — fifteen scenarios for validating adoption.
 - [Provenance](references/provenance.md) — generalized source patterns and design choices.
 
-## Status
+## Release status
 
-**v1.1 candidate branch — not released.** [Iteration 5 validation](validation/v1.1/iteration-5/README.md): 23/23 executable integration checks; two-agent automated publication; cumulative 15/15 synthetic scenario coverage. Full regression, security hardening and release qualification remain open. The v1.0 main branch remains the baseline.
+**v1.1.0 — released for authorized, bounded project use.** This is an instruction skill with an optional reference controller, not a credential service or automatic cross-chat recorder. It does not grant repository permissions. Publication of this version is not certification for unattended production operation.
 
-Version 1.0. [First validation cycle](validation/v1.0/README.md): three fresh-agent synthetic trials and real evaluator-operated Git publication checks; 8 scenarios demonstrated, 6 partial, 1 not run. Not fully qualified or independently validated across harnesses. This is an instruction skill, not a background recorder or an execution service. It does not grant repository access or automatically capture other chats.
+### Use and deployment
 
-This public repository contains the generic skill, not the private project records that informed it. No explicit software/content license has been selected.
+Load the skill and its references from the [v1.1.0 release](https://github.com/vivekgoquest/persistent-project-execution/releases/tag/v1.1.0), or from a verified checkout of tag `v1.1.0`. Use the existing project journal and governing records. The agent should record authorized exchanges, preserve exact evidence where allowed, and verify publication before claiming closure. Do not archive sensitive content or full request/response text unless the project's scope and retention policy authorize it.
 
+The [minimal operating policy](references/operating-policy.md) separates routine, material, read-only and exception routes. A manual/authorized connector workflow is supported. The optional [controller](tools/controller.py), [admission](tools/admission.py) and [publisher](tools/publisher.py) are reference implementations; before enabling automated writes, establish and verify the actual scoped credentials, executor isolation, trusted grant/review issuance, sealed inputs and durable receipt storage. No unattended rollout is implied.
 
-### Iteration 6 qualification
+See [release notes and validation standing](RELEASE_NOTES.md). All historical reports and failed specimens are retained.
 
-[Hardening and bounded qualification](validation/v1.1/iteration-6/README.md): 23/23 integration and 25/25 additional hardening checks passed. Cross-harness mechanical publication succeeded, but semantic source attribution failed; unattended production qualification remains open.
+### Validation history
 
+- [v1.0 baseline](https://github.com/vivekgoquest/persistent-project-execution/tree/73d481e4c3ec2ae3eb9b89c4503f22d5922a39ed) and [first validation cycle](validation/v1.0/README.md).
+- [v1.1 iteration 5](validation/v1.1/iteration-5/README.md): 23/23 integration checks; cumulative 15/15 synthetic scenarios demonstrated across earlier versions.
+- [Iteration 6](validation/v1.1/iteration-6/README.md): 23/23 integration and 25/25 hardening checks; cross-harness semantic failure retained.
+- [Iteration 7](validation/v1.1/iteration-7/README.md): 28/28 admission and 23/23 publisher regression checks; repaired reviewed publication.
+- [Iteration 8](validation/v1.1/iteration-8/README.md): 13/13 routine pilot and 28/28 admission regression checks; verified prior material replay.
+- [Iteration 9](validation/v1.1/iteration-9/README.md): 8/8 repository-scoped SSH credential and 9/9 executor-boundary infrastructure checks. Temporary key revoked. Real-project pilot not run; the actual HTTPS controller credential boundary remains unqualified.
 
-### Iteration 7 qualification
-
-[Semantic integrity and admission](validation/v1.1/iteration-7/README.md): 28/28 final admission checks and 23/23 publisher regression checks; deterministic retrospective replay and repaired independent-reviewed publication verified. Unattended production qualification remains open.
-
-
-### Iteration 8 readiness
-
-[Minimal operating policy and bounded synthetic pilot](validation/v1.1/iteration-8/README.md): 13/13 routine pilot checks, 28/28 admission regression checks and verified prior material replay. Real-project scope and controller credential isolation remain open.
-
-
-### Iteration 9 preflight
-
-[Real-project pilot preflight and controller isolation](validation/v1.1/iteration-9/README.md): 8/8 scoped credential and 9/9 executor-boundary synthetic checks; temporary key revoked. Real-project target/retention approval and actual HTTPS controller isolation remain open. No live-project writes.
+This public repository contains generic skill materials, not the private project records that informed them. No explicit software/content license has been selected.
