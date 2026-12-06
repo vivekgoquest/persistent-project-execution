@@ -29,7 +29,7 @@ Example handoff:
 
 ## Status
 
-**v1.1 candidate branch — not released.** [Iteration 4 validation](validation/v1.1/README.md): cumulative synthetic coverage 13 demonstrated, 2 partial. Autonomous publication, uncertain acknowledgement recovery and full candidate regression remain open. The v1.0 main branch remains the baseline.
+**v1.1 candidate branch — not released.** [Iteration 5 validation](validation/v1.1/iteration-5/README.md): 23/23 executable integration checks; two-agent automated publication; cumulative 15/15 synthetic scenario coverage. Full regression, security hardening and release qualification remain open. The v1.0 main branch remains the baseline.
 
 Version 1.0. [First validation cycle](validation/v1.0/README.md): three fresh-agent synthetic trials and real evaluator-operated Git publication checks; 8 scenarios demonstrated, 6 partial, 1 not run. Not fully qualified or independently validated across harnesses. This is an instruction skill, not a background recorder or an execution service. It does not grant repository access or automatically capture other chats.
 

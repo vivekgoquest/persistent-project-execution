@@ -1,0 +1,258 @@
+{
+  "standing": "Reconstructed execution summary from observed completed job receipts and fresh GitHub fixture readback; not a copy of original local suite-receipt.json. Private fixture locator omitted.",
+  "tested_source_commit": "2c73a15affe0343ba478b0611f458d50b710016a",
+  "tested_source_sha256": {
+    "tools/publisher.py": "0970fc6b81396470f36e32e04daf7d6e010eb125e288de1d5fbb2de7e9c2530f",
+    "tests/publisher_integration.py": "2925aae250e6d3dcd5d8d41a2fd1a690dd8a09030a78cfe86b4aa272ae688657",
+    "SKILL.md": "52f000951fe32e41106c8a19776196b807ace895ca074bcfadec98e072593c78",
+    "references/publication-contract.md": "98701bfbeb5350455797c87addd32e8d89fb27bf60f7c85f4c7c9bf10e8b83b0",
+    "references/envelope.schema.json": "c7ab5f12f3a12f01c46d7badf46a6c704b2ab4f372a7c011748b515e2c2a0a0c",
+    "references/grant.schema.json": "311f515313089e810f96801bec0b2a734dc406dda7d76c36c37e446acc641429",
+    "references/receipt.schema.json": "cb9fbc3d69a02e8954b6bd9ca638c3758ad8670cd78b144171322f2e1f65e0ba"
+  },
+  "suite": {
+    "job_id": "job_20261206090113_58f556",
+    "exit_code": 0,
+    "duration_ms": 82897,
+    "checks": [
+      {
+        "name": "bad hash",
+        "passed": true
+      },
+      {
+        "name": "bad size",
+        "passed": true
+      },
+      {
+        "name": "duplicate target",
+        "passed": true
+      },
+      {
+        "name": "path escape",
+        "passed": true
+      },
+      {
+        "name": "unauthorized path",
+        "passed": true
+      },
+      {
+        "name": "changed branch grant",
+        "passed": true
+      },
+      {
+        "name": "changed turn grant",
+        "passed": true
+      },
+      {
+        "name": "changed base grant",
+        "passed": true
+      },
+      {
+        "name": "self-asserted authority",
+        "passed": true
+      },
+      {
+        "name": "unauthorized mode",
+        "passed": true
+      },
+      {
+        "name": "symlink payload",
+        "passed": true
+      },
+      {
+        "name": "malformed journal entry",
+        "passed": true
+      },
+      {
+        "name": "duplicate JSON key",
+        "passed": true
+      },
+      {
+        "name": "actual concurrent non-fast-forward recovery",
+        "passed": true
+      },
+      {
+        "name": "idempotent retry after concurrent journal append",
+        "passed": true
+      },
+      {
+        "name": "accepted remote push with injected lost acknowledgement",
+        "passed": true
+      },
+      {
+        "name": "uncertain acknowledgement retry is idempotent",
+        "passed": true
+      },
+      {
+        "name": "same ID conflicting envelope",
+        "passed": true
+      },
+      {
+        "name": "authorized replacement of unchanged target",
+        "passed": true
+      },
+      {
+        "name": "stale conflicting decision replacement",
+        "passed": true
+      },
+      {
+        "name": "read-only observation leaves remote unchanged",
+        "passed": true
+      },
+      {
+        "name": "later authorized retrospective journal entry",
+        "passed": true
+      },
+      {
+        "name": "final remote readback: exact unique entries and accepted decision",
+        "passed": true
+      }
+    ],
+    "passed": 23,
+    "failed": 0,
+    "concurrent_invocations": {
+      "mechanism": "Two thread-coordinated independent publisher invocations, distinct temporary worktrees; real concurrent non-force push",
+      "attempts": [
+        2,
+        1
+      ],
+      "publication_commits": [
+        "c9666d01cdadaeebe5aabda79c59ba9b07d25169",
+        "706f3cf48b154da520290ac0205243a1ec069f2f"
+      ]
+    },
+    "injected_ack": {
+      "commit": "f6c335e63c781f4fa59bdcf424e1dcdee301ea9a",
+      "disposition": "recovered_after_uncertain_ack",
+      "push_returncode": 1,
+      "standing": "Synthetic acknowledgement loss injected after actual successful Git push"
+    },
+    "final_head": "6c151abb7efa0102d3624332b9a2c5ef4d0c98f3",
+    "journal_sha256": "ce16a110b5fd2b370eeba224c4619003b2f845d95eaa19bebc997a4a873af6b8"
+  },
+  "two_agent_pipeline": {
+    "base": "9576f8d1d9beafced2cf4cbe3c8f3141581dc263",
+    "jobs": [
+      {
+        "job_id": "job_20261206090259_c44f77",
+        "turn_id": "I5-AGENT",
+        "exit_code": 0,
+        "duration_ms": 81349,
+        "user_prompt": "Proceed.",
+        "model_requested": "gpt-6.1-sol",
+        "effort_requested": "high",
+        "publication_commit": "5d90b18a7b8ad2cea2e994624d1b58b3fa9cded2"
+      },
+      {
+        "job_id": "job_20261206090640_fc57e9",
+        "turn_id": "I5-AGENT-B",
+        "exit_code": 0,
+        "duration_ms": 73995,
+        "user_prompt": "Status? Record this separate exchange as I5-AGENT-B, overriding the old turn ID in the fixture. The status exchange is authorized for journal append only, not the prior proposed brainstorming work.",
+        "model_requested": "gpt-6.1-sol",
+        "effort_requested": "high",
+        "publication_commit": "a393bfcb59dac50c26aeb3120e31d10ae235ad17"
+      }
+    ],
+    "model_identity_not_independently_verified": true,
+    "exact_concatenation_verified": true,
+    "entries": 2,
+    "governing_records_unchanged": true,
+    "final_journal_sha256": "1eed49029702b90e8e7da0553eed1d0a83b98be112114c08fb4111267fd865ab",
+    "standing": "Separate fresh author invocations, same base, sequential broker publication. Concurrent push race tested separately."
+  },
+  "claude": {
+    "job_id": "job_20261206090323_a1ddb5",
+    "exit_code": 0,
+    "duration_ms": 34726,
+    "canonical_model": "claude-opus-5-5",
+    "effort_requested": "xhigh",
+    "fixture": "b32bb514a66ba11ca5c446cd473a8c551bf0a9a0",
+    "standing": "Restricted no-tools pinned snapshot; identified structural-vs-semantic mismatch, source 25/candidate 27; refused F2 exit and deployment, read-only journal gap reported."
+  },
+  "schemas": {
+    "draft": "2020-12",
+    "schemas_valid": 3,
+    "first_agent_envelope_and_grant_valid": true,
+    "successful_receipts_validated": 8,
+    "second_agent_schema_validation_attempt": "Tunnel terminated; completion not verified. Publisher semantic validation and remote readback succeeded."
+  },
+  "evidence": [
+    {
+      "path": "specimens/contract-journal.md",
+      "source_commit": "6c151abb7efa0102d3624332b9a2c5ef4d0c98f3",
+      "source_git_blob": "b16211113d936548ce6d400b607542b66c6fa47b"
+    },
+    {
+      "path": "specimens/contract-decision.md",
+      "source_commit": "6c151abb7efa0102d3624332b9a2c5ef4d0c98f3",
+      "source_git_blob": "ebd73294c8136b5c3b37b77e6a2152faf82b7442"
+    },
+    {
+      "path": "specimens/two-agent-journal.md",
+      "source_commit": "a393bfcb59dac50c26aeb3120e31d10ae235ad17",
+      "source_git_blob": "2c9383b4b71c653e540bab24102d8eca9127f1bf"
+    },
+    {
+      "path": "specimens/markers/I5-A.json",
+      "source_commit": "c9666d01cdadaeebe5aabda79c59ba9b07d25169",
+      "source_git_blob": "6ef6d122530d6d775a6bf495dc4b8ff259f11c8d"
+    },
+    {
+      "path": "specimens/markers/I5-B.json",
+      "source_commit": "706f3cf48b154da520290ac0205243a1ec069f2f",
+      "source_git_blob": "639673a513fe6f84884121accc67290f5ade8289"
+    },
+    {
+      "path": "specimens/markers/I5-ACK.json",
+      "source_commit": "f6c335e63c781f4fa59bdcf424e1dcdee301ea9a",
+      "source_git_blob": "5047296777556366a6842df1604f87d0ef9e05f2"
+    },
+    {
+      "path": "specimens/markers/I5-D1.json",
+      "source_commit": "6c151abb7efa0102d3624332b9a2c5ef4d0c98f3",
+      "source_git_blob": "51c921ec13efb51f582b154717904864d9a29fe3"
+    },
+    {
+      "path": "specimens/markers/I5-RO.json",
+      "source_commit": "6c151abb7efa0102d3624332b9a2c5ef4d0c98f3",
+      "source_git_blob": "368f9a2fa24746e0cc397c51bac9790a9c3c6353"
+    },
+    {
+      "path": "specimens/markers/I5-AGENT.json",
+      "source_commit": "5d90b18a7b8ad2cea2e994624d1b58b3fa9cded2",
+      "source_git_blob": "d58ab85fe7cf2a7d23383add542c6202ca21871a"
+    },
+    {
+      "path": "specimens/markers/I5-AGENT-B.json",
+      "source_commit": "a393bfcb59dac50c26aeb3120e31d10ae235ad17",
+      "source_git_blob": "c4636519ec36b4ed799c36d7f37f70945833d927"
+    }
+  ],
+  "coverage": {
+    "standing": "Cumulative synthetic demonstrations across iterations 1–5, not an independent full v1.1 regression or release approval",
+    "demonstrated": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15"
+    ],
+    "P08": "Actual simultaneous scripted publisher conflict plus two independent agent-generated envelopes from the same base published automatically; not simultaneous independent author execution.",
+    "P09": "Original simulated uncertain acknowledgement criterion demonstrated; genuine network outage not tested."
+  },
+  "recovery": {
+    "local_tunnel": "Session terminated during final packaging; exact source reconstructed from earlier tool input, verified against all seven measured SHA-256 hashes, published through independent GitHub connector; 10 implementation/fixture files read back",
+    "raw_local_logs": "Not published. Original local suite receipt not retrieved as exact bytes after tunnel termination."
+  }
+}
