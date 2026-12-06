@@ -40,3 +40,9 @@ Iteration 6 — bounded qualification and hardening. Threat-model the broker, te
 - [Two-agent journal](specimens/two-agent-journal.md)
 - [Actual remote publication markers](specimens/markers/)
 - [Reconstructed machine-readable receipts and provenance](receipts.json)
+
+## Post-interruption closure
+
+The local execution tunnel was restored. All ten published implementation and fixture files matched the recovered local files byte-for-byte, including all seven recorded tested-source hashes. The original structured suite receipt independently confirms 23/23 checks passed. Thirteen exact structured artifacts (including both agent envelopes, grants, journal payloads, original suite receipt, two-agent receipt, Claude result and schema receipts) were archived in the private synthetic validation repository and verified by remote readback. The historical reconstructed public receipt is retained unchanged; see [recovery receipt](recovery-receipt.json) for exact archive hashes and provenance. Raw harness logs and local configuration remain excluded.
+
+The previously interrupted second-agent independent schema validation was executed successfully against the existing envelope, grant and receipt. Nine verified receipt objects have now passed independent schema validation cumulatively. No agent inference or integration test was repeated. No implementation source was changed, and the baseline main branch remains unchanged. Iteration 5 evidence closure is complete within this scope; the existing qualification gaps and iteration 6 recommendation remain open.
