@@ -49,3 +49,8 @@ This public repository contains the generic skill, not the private project recor
 ### Iteration 8 readiness
 
 [Minimal operating policy and bounded synthetic pilot](validation/v1.1/iteration-8/README.md): 13/13 routine pilot checks, 28/28 admission regression checks and verified prior material replay. Real-project scope and controller credential isolation remain open.
+
+
+### Iteration 9 preflight
+
+[Real-project pilot preflight and controller isolation](validation/v1.1/iteration-9/README.md): 8/8 scoped credential and 9/9 executor-boundary synthetic checks; temporary key revoked. Real-project target/retention approval and actual HTTPS controller isolation remain open. No live-project writes.

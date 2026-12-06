@@ -1,0 +1,110 @@
+{
+  "standing": "Read-only real-project preflight and actual scoped synthetic credential/container probes, not a real-project publication pilot. Private project identities and locators omitted.",
+  "baseline": "e6963d41e9eb5cd8a28a3cd10d061d2637a9cbf6",
+  "credential": {
+    "passed": 8,
+    "checks": [
+      {
+        "name": "temporary key scoped to fixture repository",
+        "passed": true
+      },
+      {
+        "name": "scoped key can read fixture",
+        "passed": true
+      },
+      {
+        "name": "same key denied access to other private repo",
+        "passed": true
+      },
+      {
+        "name": "scoped credential writes and verifies synthetic branch",
+        "passed": true
+      },
+      {
+        "name": "fixture main unchanged",
+        "passed": true
+      },
+      {
+        "name": "temporary key revoked and absent",
+        "passed": true
+      },
+      {
+        "name": "revoked credential no longer authenticates",
+        "passed": true
+      },
+      {
+        "name": "ephemeral private key removed",
+        "passed": true
+      }
+    ],
+    "scope": "temporary SSH deploy key restricted to one private synthetic repository; revoked and local key removed",
+    "existing_https_publisher_integration": "not tested",
+    "branch_scope": "not established"
+  },
+  "executor": {
+    "passed": 9,
+    "checks": [
+      {
+        "name": "nonroot",
+        "passed": true
+      },
+      {
+        "name": "read-pinned-input",
+        "passed": true
+      },
+      {
+        "name": "readonly-input",
+        "passed": true
+      },
+      {
+        "name": "readonly-root",
+        "passed": true
+      },
+      {
+        "name": "no-docker-socket",
+        "passed": true
+      },
+      {
+        "name": "no-github-credentials-in-env",
+        "passed": true
+      },
+      {
+        "name": "no-route-to-network",
+        "passed": true
+      },
+      {
+        "name": "no-controller-canary",
+        "passed": true
+      },
+      {
+        "name": "temporary-output-works",
+        "passed": true
+      }
+    ],
+    "image_id": "sha256:aa01b97f2f0d3af4241d251d8cdc6cce2cf8f95809f0e9d32088620d02606ab9",
+    "standing": "nonroot no-network shell probe, not actual LLM execution"
+  },
+  "project_preflight": {
+    "private": true,
+    "journal_bytes": 117647,
+    "journal_ends_lf": true,
+    "existing_ppe_markers": 0,
+    "main_protected": false,
+    "rulesets_api_status": 403,
+    "existing_work_active": true,
+    "live_project_writes": 0,
+    "retention_authorization": "pending"
+  },
+  "archive": {
+    "private_archive_commit": "c53e0e94d43ff3f496644ed1d86a1df79702d5f0",
+    "files_verified": 4,
+    "manifest_sha256": "2674701ed6f1bd1b8f2b27a0ba9d48923264a4b254bb994ed9b0d78f5a6901f1",
+    "credential_checks": 8,
+    "executor_checks": 9,
+    "key_revoked": true,
+    "real_project_writes": 0,
+    "pilot_authorization_pending": true
+  },
+  "code_changes": 0,
+  "main_unchanged": true
+}
