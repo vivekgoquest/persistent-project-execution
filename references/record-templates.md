@@ -63,3 +63,17 @@ Outcome; evidence and test standing; limitations and open items; repository/bran
 ## Suggested AGENTS.md addition
 
 For authorized project work, use Persistent Project Execution. Begin with the governing goal, active plan and current-state record at the repository's established paths. Preserve every authorized project exchange in the turn journal, maintain a decision register and archive actual artifacts and execution receipts, including failures. Reconcile concurrent changes and verify remote publication before reporting a turn as logged. Respect read-only scope and confidentiality. Finish with one next action and its acceptance/stopping condition. Keep current guidance distinct from historical evidence.
+
+
+## Minimum record, evidence freshness and delayed closure (v1.1)
+
+For simple no-code or status exchanges: ID; time; user intent; factual outcome and evidence standing; decision or none; changed state or none; next action; publication status. A subsequent authorized journal reconciliation is a separate linked event, not a second execution or invented historical entry.
+
+Freshness: record pinned/cached revision and observed time if known; current remote head and readback time if actually retrieved; live runtime source and observation time if actually queried. Use unknown/not checked for unavailable checks.
+
+## Scoped publisher envelope (v1.1)
+
+- Turn ID, execution/attempt IDs, authorization and scope; destination repository, visibility, record branch, expected base/head.
+- Exact reviewed relative paths, byte counts and SHA-256 for each file; exclusions and why; external restricted references only where authorized.
+- Pending/failed publication standing, error and last known ref; relevant current state and journal anchors.
+- Publisher response: actual remote base and observed time, reconciliation and commit/ref, exact changed-path and content readback, ID counts/conflicts, outstanding items. Retain the original failure. Publisher does not approve substantive changes or acceptance.
