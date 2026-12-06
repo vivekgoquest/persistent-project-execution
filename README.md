@@ -34,3 +34,8 @@ Example handoff:
 Version 1.0. [First validation cycle](validation/v1.0/README.md): three fresh-agent synthetic trials and real evaluator-operated Git publication checks; 8 scenarios demonstrated, 6 partial, 1 not run. Not fully qualified or independently validated across harnesses. This is an instruction skill, not a background recorder or an execution service. It does not grant repository access or automatically capture other chats.
 
 This public repository contains the generic skill, not the private project records that informed it. No explicit software/content license has been selected.
+
+
+### Iteration 6 qualification
+
+[Hardening and bounded qualification](validation/v1.1/iteration-6/README.md): 23/23 integration and 25/25 additional hardening checks passed. Cross-harness mechanical publication succeeded, but semantic source attribution failed; unattended production qualification remains open.

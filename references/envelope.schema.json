@@ -73,13 +73,16 @@
             "maximum": 1048576
           }
         }
-      }
+      },
+      "maxItems": 32
     },
     "exclusions": {
       "type": "array",
       "items": {
-        "type": "string"
-      }
+        "type": "string",
+        "maxLength": 4096
+      },
+      "maxItems": 32
     }
   }
 }

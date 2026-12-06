@@ -31,9 +31,7 @@ def run(repo,branch,base,root):
     bad=copy.deepcopy(e);bad["files"][0]["mode"]="replace";rejected("unauthorized mode",bad,g,d,"unauthorized path or operation")
     (d/"alias").symlink_to(d/"payload.txt");bad=copy.deepcopy(e);bad["files"][0]["source"]="alias";rejected("symlink payload",bad,g,d,"symlink")
     bad=copy.deepcopy(e);bad["files"][0]["source"]="bad.txt";data=b"not an entry";(d/"bad.txt").write_bytes(data);bad["files"][0].update(sha256=p.digest(data),size_bytes=len(data));rejected("malformed journal entry",bad,g,d,"invalid entry")
-    try: p.load(root/"duplicate.json")
-    except FileNotFoundError:
-        (root/"duplicate.json").write_text('{"turn_id":"a","turn_id":"b"}')
+    (root/"duplicate.json").write_text('{"turn_id":"a","turn_id":"b"}')
     try:p.load(root/"duplicate.json");raise AssertionError("duplicate JSON accepted")
     except p.Rejected as ex:ok("duplicate JSON key",str(ex))
     # Both publishers prepare commits at the same base before either push.
