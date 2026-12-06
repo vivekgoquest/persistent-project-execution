@@ -1,0 +1,34 @@
+# Persistent Project Execution (PPE)
+
+**Make the project durable and the agent session replaceable.**
+
+A reusable, model- and harness-independent agent skill for maintaining recoverable GitHub-backed project state. Applicable to research, product design, engineering, creative work, infrastructure and business architecture.
+
+## How it works
+
+Recover the project from its governing goal, decisions, current state and evidence; orient against the whole-project purpose; execute and checkpoint; validate outcomes; persist each authorized exchange; verify remote publication; recommend the next bounded action.
+
+## Use the skill
+
+Clone or download this repository and load [SKILL.md](SKILL.md) into your agent's supported skill or instruction mechanism, keeping the references directory alongside it. Give the agent access to the relevant project repository separately. It must respect repository permissions, confidentiality and existing conventions.
+
+Example activation prompt:
+
+> Activate persistent-project-execution for this project. Recover the governing goal, decisions, current state and execution evidence from GitHub. Follow the skill for every subsequent authorized project exchange.
+
+Example handoff:
+
+> Recover the project from GitHub and continue from the last verified state.
+
+## Contents
+
+- [SKILL.md](SKILL.md) — operating instructions.
+- [Record templates](references/record-templates.md) — turn, decision, execution and artifact records.
+- [Acceptance tests](references/acceptance-tests.md) — fifteen scenarios for validating adoption.
+- [Provenance](references/provenance.md) — generalized source patterns and design choices.
+
+## Status
+
+Version 1.0. Authored, not independently validated through the fifteen live adoption tests. This is an instruction skill, not a background recorder or an execution service. It does not grant repository access or automatically capture other chats.
+
+This public repository contains the generic skill, not the private project records that informed it. No explicit software/content license has been selected.
