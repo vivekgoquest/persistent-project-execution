@@ -1,2 +1,0 @@
-batch A: 12
-batch B: 8

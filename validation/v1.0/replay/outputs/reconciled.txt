@@ -1,3 +1,0 @@
-batch A: 12
-batch B: 8
-batch C: 5
