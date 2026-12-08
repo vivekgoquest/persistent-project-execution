@@ -6,7 +6,7 @@ A reusable, model- and harness-independent agent skill for maintaining recoverab
 
 ## How it works
 
-Recover the project from its governing goal, decisions, current state and evidence; orient against the whole-project purpose; execute and checkpoint; validate outcomes; persist each authorized exchange; verify remote publication; recommend the next bounded action.
+Recover the project from its governing goal, decisions, current state and evidence; orient against the whole-project purpose; execute and checkpoint; validate outcomes; persist each authorized exchange; verify remote publication; carry the authorized outcome across turns and escalate only material exceptions.
 
 ## Use the skill
 
@@ -29,11 +29,14 @@ Example handoff:
 
 ## Release status
 
+**v1.2.0 instruction candidate on main — outcome continuity correction.** Published source and installation are distinct from behavioral qualification. Prior v1.1.0 release remains the last tagged bounded-use baseline. See the new P16–P22 regression cases and qualification limits in the release notes.
+
+
 **v1.1.0 — released for authorized, bounded project use.** This is an instruction skill with an optional reference controller, not a credential service or automatic cross-chat recorder. It does not grant repository permissions. Publication of this version is not certification for unattended production operation.
 
 ### Use and deployment
 
-Load the skill and its references from the [v1.1.0 release](https://github.com/vivekgoquest/persistent-project-execution/releases/tag/v1.1.0), or from a verified checkout of tag `v1.1.0`. Use the existing project journal and governing records. The agent should record authorized exchanges, preserve exact evidence where allowed, and verify publication before claiming closure. Do not archive sensitive content or full request/response text unless the project's scope and retention policy authorize it.
+For the previous tagged baseline, load the skill and its references from the [v1.1.0 release](https://github.com/vivekgoquest/persistent-project-execution/releases/tag/v1.1.0), or from a verified checkout of tag `v1.1.0`. Use the existing project journal and governing records. The agent should record authorized exchanges, preserve exact evidence where allowed, and verify publication before claiming closure. Do not archive sensitive content or full request/response text unless the project's scope and retention policy authorize it.
 
 The [minimal operating policy](references/operating-policy.md) separates routine, material, read-only and exception routes. A manual/authorized connector workflow is supported. The optional [controller](tools/controller.py), [admission](tools/admission.py) and [publisher](tools/publisher.py) are reference implementations; before enabling automated writes, establish and verify the actual scoped credentials, executor isolation, trusted grant/review issuance, sealed inputs and durable receipt storage. No unattended rollout is implied.
 

@@ -1,3 +1,15 @@
+# v1.2.0 instruction candidate — outcome continuity
+
+- Distinguishes new owner direction, continuation, status and explicit decision/stop.
+- Continues the existing authorized outcome rather than repeatedly requesting approval of internal tasks; preserves bounded-only authority and all original gates.
+- Requires direction challenge on meaningful delivery stagnation, not on arbitrary turn counts.
+- Separates current authority from historical recommendations and removes automatic continuation prompts.
+- Adds behavioral regression cases P16–P22. Existing publisher/admission/controller code and contracts are unchanged.
+
+Standing: instruction candidate, not an unattended execution controller, tagged release or qualified cross-harness behavior. The new behavioral cases require fresh-session evaluation and a real outcome pilot. Previous validation remains historical evidence for its exact versions.
+
+---
+
 # Persistent Project Execution v1.1.0
 
 Released 6 December 2026 by owner authorization. The proposed real-project pilot was declined; no live-project pilot, installation, permission change or unattended deployment is part of this release. The verified pre-release baseline is `2f2ba320f3bcc96bbbddeabb762061a5531bbf25`. Release preparation changes documentation/version labeling only; executable implementation and tests are unchanged. The v1.0 baseline remains in Git history at `73d481e4c3ec2ae3eb9b89c4503f22d5922a39ed`.
